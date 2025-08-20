@@ -21,6 +21,9 @@ const userSchema = new mongoose.Schema({
     required: true,
     trim: true,
     minLength : [5, 'password  must be of length 5']  
+  }, profileImage: {
+    type: String,
+    default: "/images/user.jpg"  // fallback image
   }
 })
 

@@ -1,62 +1,114 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link
-      href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
-      rel="stylesheet"
-    />
-    <link
-    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
-    rel="stylesheet"
-/>
-  </head>
-  <body>    
-    <main class="p-4 bg-gray-100 dark:bg-gray-800 w-screen h-screen">
+<!doctype html>
+<html lang="en">
 
-        <button onclick="showPopUp()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ">
-              upload file
-              </button>
-    
-    <div class="pop hidden backdrop-blur  fixed top-0 left-0 h-screen w-screen flex items-center justify-center ">
-     
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <title>Home - Drive</title>
+</head>
 
-        <form action="/upload-file" method="post"
-         enctype="multipart/form-data">
-         
-      <div class="flex items-center justify-center w-96">
-    
-        <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
-        <div class="flex flex-col items-center justify-center pt-5 pb-6">
-            <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
-            </svg>
-            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-            <p class="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
-        </div> 
-        <input id="dropzone-file" type="file" class="hidden" name="file" />
-    </label>
-        </div> 
-        
-        <button class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 my-6 rounded ">upload file </button>
-        </form>
-        <button onclick="hidePopUp()" 
-        class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 text-xl" >
-          <i class="ri-close-line"></i></button>
-</div>
-</main> 
-  
+<body class="bg-gray-100 dark:bg-gray-800 transition-colors duration-500">
 
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-    <script>
-      function showPopUp(){
-        document.querySelector('.pop').style.display='flex'
-      }
-       function hidePopUp(){
-        document.querySelector('.pop').style.display='none'
-      }
-    </script>
-  </body>
+ <header class="flex justify-between items-center p-6 bg-white dark:bg-gray-900 shadow-md">
+  <h1 class="text-2xl font-bold text-gray-800 dark:text-white">My Drive</h1>
+  <div class="flex items-center gap-4">
+<img src="<%= profileImage || '/images/user.jpg' %>" 
+     alt="Avatar" 
+     class="rounded-full w-10 h-10" />
+    <span class="text-gray-700 dark:text-gray-300 font-medium">Welcome, <%= userName || 'User' %>!</span>
+    <a href="/user/logout"
+       class="text-sm text-white bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-medium transition">
+      Logout
+    </a>
+  </div>
+</header>
+
+
+  <main class="p-6">
+    <!-- Upload Button -->
+    <div class="flex justify-center mb-8">
+      <button onclick="showPop()"
+        class="text-white bg-blue-700 hover:bg-blue-800 font-medium px-6 py-2 rounded-lg transition">
+        Upload Files
+      </button>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="pop hidden fixed top-0 left-0 w-full h-full flex items-center justify-center backdrop-blur-sm z-50">
+      <form action="/upload" method="post" enctype="multipart/form-data"
+        class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg max-w-md w-full relative">
+        <h2 class="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Upload a File</h2>
+
+        <input type="file" name="file" id="dropzone-file"
+          class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 mb-4"
+          required />
+
+        <button type="submit"
+          class="w-full text-white bg-blue-600 hover:bg-blue-700 font-semibold py-2 rounded-lg">Upload</button>
+
+        <button type="button" onclick="hidePop()"
+          class="absolute top-2 right-2 text-gray-500 dark:text-gray-300 hover:text-red-600">
+          <i class="ri-close-line text-2xl"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- File Gallery -->
+    <section>
+      <% if (files.length > 0) { %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <% files.forEach((file) => { %>
+        <div
+          class="bg-white dark:bg-gray-900 shadow rounded-lg overflow-hidden transform hover:scale-[1.02] transition duration-300">
+          <!-- Show image preview if image file -->
+          <% if (/\.(jpe?g|png|gif|svg)$/i.test(file.filename)) { %>
+          <img src="<%= file.url %>" alt="<%= file.filename %>"
+            class="w-full h-48 object-cover bg-gray-200 dark:bg-gray-700" />
+          <% } else { %>
+          <div class="flex items-center justify-center h-48 bg-gray-200 dark:bg-gray-700 text-5xl text-gray-600">
+            <i class="ri-file-line"></i>
+          </div>
+          <% } %>
+
+          <div class="p-4 flex justify-between items-center">
+            <p class="text-sm text-gray-700 dark:text-gray-300 truncate w-40"><%= file.filename %></p>
+            <div class="flex gap-3 text-lg">
+              <a href="/download/<%= file._id %>" class="text-blue-600 hover:text-blue-800" title="Download"
+                target="_blank">
+                <i class="ri-download-line"></i>
+              </a>
+              <form action="/delete/<%= file._id %>" method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this file?');">
+                <button type="submit" class="text-red-500 hover:text-red-700" title="Delete">
+                  <i class="ri-delete-bin-line"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <p class="text-center text-gray-500 dark:text-gray-400 mt-10">No files uploaded yet.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <script>
+    function showPop() {
+      document.querySelector('.pop').style.display = "flex";
+    }
+
+    function hidePop() {
+      document.querySelector('.pop').style.display = "none";
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+
 </html>
